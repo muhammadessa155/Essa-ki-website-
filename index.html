@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion Store — Dress How You Feel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ ICON SPRITE (defined once, reused via <use>) ============ -->
+<svg class="sprite-defs" aria-hidden="true" focusable="false">
+  <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.5 2 4.5 6 4c2.2-.3 3.9.9 6 3.4C14.1 4.9 15.8 3.7 18 4c4 .5 5.6 4.5 4 7.9-2.5 4.5-10 9.1-10 9.1Z"/></symbol>
+  <symbol id="icon-cart" viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9.5" cy="21" r="1"/><circle cx="17.5" cy="21" r="1"/></symbol>
+  <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7m2 0-.8 12.1A2 2 0 0 1 14.2 21H9.8a2 2 0 0 1-2-1.9L7 7"/></symbol>
+  <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="icon-check-circle" viewBox="0 0 24 24"><path d="M9 12.5l2 2 4.5-5"/><circle cx="12" cy="12" r="9"/></symbol>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a href="#top" class="logo">FASHION<span class="logo-dot">·</span>STORE</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#new-arrival">New Arrival</a>
+      <a href="#collection" class="active" aria-current="page">Collection</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-icons">
+      <button class="icon-btn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><use href="#icon-heart"></use></svg>
+      </button>
+      <button class="icon-btn" aria-label="Cart" id="cart-toggle" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg>
+        <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><use href="#icon-user"></use></svg>
+      </button>
+    </div>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <a href="#new-arrival">New Arrival</a>
+    <a href="#collection">Collection</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="new-arrival">
+  <div class="hero-media">
+    <img src="3.png" alt="Model seated on concrete steps in a navy shalwar kameez, roller shutter and dappled shade behind him" loading="eager">
+    <div class="hero-scrim"></div>
+    <div class="hero-grain"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">FALL COLLECTION — NOW LIVE</p>
+    <h1 class="hero-headline">
+      <span class="stroke-text">DRESS</span>
+      <span class="stroke-text">HOW YOU</span>
+      <span class="fill-text">FEEL<span class="hero-dot">.</span></span>
+    </h1>
+    <a href="#collection" class="btn btn-outline-light">View Collection</a>
+  </div>
+  <a href="#collection" class="scroll-cue" aria-label="Scroll to collection">
+    <span>SCROLL</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><use href="#icon-arrow-down"></use></svg>
+  </a>
+</section>
+
+<!-- ============ COLLECTION ============ -->
+<section class="collection" id="collection">
+  <div class="section-head">
+    <div class="section-head-left">
+      <p class="section-kicker">THE RACK / 01</p>
+      <h2 class="section-title">
+        <span class="stroke-text-dark">BUILT FOR</span><br>
+        <span class="fill-text-dark">EVERY DAY.</span>
+      </h2>
+    </div>
+    <p class="section-desc">Three weights, one silhouette. Everyday cotton, refined premium, and a designer finish for when the occasion calls for it.</p>
+  </div>
+
+  <div class="product-grid">
+
+    <!-- Product 1: Standard -->
+    <article class="product-card" data-product="standard">
+      <div class="product-card-media">
+        <span class="product-tag tag-new">New</span>
+        <img src="navy-product.png" alt="Navy blue traditional Pakistani shalwar kameez, plain long-sleeved kameez with loose-fitting shalwar">
+        <button class="wishlist-btn" aria-label="Add Standard Option to wishlist" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><use href="#icon-heart"></use></svg>
+        </button>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-top">
+          <h3>Standard Option</h3>
+          <span class="price">4,500 <em>PKR</em></span>
+        </div>
+        <p class="product-desc">A plain traditional Pakistani shalwar kameez — simple long-sleeved kameez, loose-fitting shalwar gathered at the waist and tapered at the ankles. Clean, modest, everyday.</p>
+        <div class="size-row">
+          <span class="size-label">SIZE</span>
+          <div class="size-options" role="group" aria-label="Select size">
+            <button class="size-opt selected" data-size="S" aria-pressed="true">S</button>
+            <button class="size-opt" data-size="M" aria-pressed="false">M</button>
+            <button class="size-opt" data-size="L" aria-pressed="false">L</button>
+          </div>
+        </div>
+        <button class="btn btn-add-cart" data-name="Standard Option" data-price="4500" data-image="navy-product.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg>
+          Add to Cart
+        </button>
+      </div>
+    </article>
+
+    <!-- Product 2: Premium -->
+    <article class="product-card featured" data-product="premium">
+      <div class="product-card-media">
+        <span class="product-tag alt tag-bestseller">Best Seller</span>
+        <img src="cream-product.png" alt="Cream premium-quality Pakistani shalwar kameez in soft, high-end fabric with tailored pleated shalwar">
+        <button class="wishlist-btn" aria-label="Add Premium Option to wishlist" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><use href="#icon-heart"></use></svg>
+        </button>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-top">
+          <h3>Premium Option</h3>
+          <span class="price">12,500 <em>PKR</em></span>
+        </div>
+        <p class="product-desc">A premium-quality shalwar kameez made from soft, high-end fabric — a well-tailored kameez and a neatly pleated shalwar for a refined, elegant look.</p>
+        <div class="size-row">
+          <span class="size-label">SIZE</span>
+          <div class="size-options" role="group" aria-label="Select size">
+            <button class="size-opt" data-size="39" aria-pressed="false">39</button>
+            <button class="size-opt selected" data-size="40" aria-pressed="true">40</button>
+            <button class="size-opt" data-size="41" aria-pressed="false">41</button>
+            <button class="size-opt" data-size="43" aria-pressed="false">43</button>
+          </div>
+        </div>
+        <button class="btn btn-add-cart" data-name="Premium Option" data-price="12500" data-image="cream-product.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg>
+          Add to Cart
+        </button>
+      </div>
+    </article>
+
+    <!-- Product 3: Luxury -->
+    <article class="product-card" data-product="luxury">
+      <div class="product-card-media">
+        <span class="product-tag tag-limited">Limited Edition</span>
+        <img src="white-product.png" alt="White luxury designer Pakistani shalwar kameez crafted from premium fabric with an elegantly pleated shalwar">
+        <button class="wishlist-btn" aria-label="Add Luxury Designer Option to wishlist" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><use href="#icon-heart"></use></svg>
+        </button>
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-top">
+          <h3>Luxury Designer Option</h3>
+          <span class="price">45,000 <em>PKR</em></span>
+        </div>
+        <p class="product-desc">A luxury designer shalwar kameez crafted from premium fabric — perfectly tailored kameez, elegantly pleated shalwar, refined and sophisticated finish.</p>
+        <div class="size-row">
+          <span class="size-label">SIZE</span>
+          <div class="size-options" role="group" aria-label="Select size">
+            <button class="size-opt selected" data-size="S" aria-pressed="true">S</button>
+            <button class="size-opt" data-size="M" aria-pressed="false">M</button>
+            <button class="size-opt" data-size="L" aria-pressed="false">L</button>
+            <button class="size-opt" data-size="XL" aria-pressed="false">XL</button>
+          </div>
+        </div>
+        <button class="btn btn-add-cart" data-name="Luxury Designer Option" data-price="45000" data-image="white-product.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg>
+          Add to Cart
+        </button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ FEATURED / DETAIL STYLE STRIP ============ -->
+<section class="spotlight" id="spotlight">
+  <div class="spotlight-media">
+    <span class="product-tag tag-sale">Sale</span>
+    <img src="boy-product.png" alt="Cotton shalwar kameez in navy, knee-length kameez with classic collar and full sleeves, paired with a traditionally pleated shalwar">
+  </div>
+  <div class="spotlight-content">
+    <p class="section-kicker">THE RACK / 02</p>
+    <h2 class="spotlight-title">Shalwar Kameez<br>— Cotton</h2>
+    <p class="spotlight-copy">A premium Pakistani cotton shalwar kameez crafted from high-quality, breathable cotton with a soft, smooth texture and a crisp finish. The knee-length kameez features a clean, tailored silhouette with a classic collar, full sleeves, and refined stitching. Paired with a traditionally pleated shalwar for a comfortable, relaxed fit that tapers neatly at the ankles.</p>
+    <div class="spotlight-meta">
+      <div class="meta-block">
+        <span class="meta-label">PRICE</span>
+        <span class="meta-value price-mono">3,800 PKR <s class="price-was">4,800</s></span>
+      </div>
+      <div class="meta-block">
+        <span class="meta-label">SIZE</span>
+        <div class="size-options" role="group" aria-label="Select size">
+          <button class="size-opt" data-size="S" aria-pressed="false">S</button>
+          <button class="size-opt selected" data-size="M" aria-pressed="true">M</button>
+          <button class="size-opt" data-size="L" aria-pressed="false">L</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-add-cart btn-full" data-name="Shalwar Kameez — Cotton" data-price="3800" data-image="boy-product.png">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg>
+      Add to Cart
+    </button>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="section-head">
+    <div class="section-head-left">
+      <p class="section-kicker">GOOD TO KNOW / 03</p>
+      <h2 class="section-title">
+        <span class="stroke-text-dark">QUESTIONS,</span><br>
+        <span class="fill-text-dark">ANSWERED.</span>
+      </h2>
+    </div>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span>What sizes do you carry?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg>
+      </button>
+      <div class="faq-answer">
+        <p>Everyday and designer pieces run S–XL. Our premium tailored line runs on numeric sizing (39–43), based on collar and chest measurement. A size guide is linked at checkout if you're between sizes.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span>How long does delivery take?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg>
+      </button>
+      <div class="faq-answer">
+        <p>2–4 business days within major cities, 4–7 days nationwide. Every order ships with tracking, and premium/luxury pieces are boxed and pressed before dispatch.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span>What's your return policy?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg>
+      </button>
+      <div class="faq-answer">
+        <p>7 days from delivery for unworn pieces with tags attached. Custom-tailored designer orders are made-to-order and are final sale unless there's a defect.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span>How should I care for cotton kameez?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg>
+      </button>
+      <div class="faq-answer">
+        <p>Cold machine wash, inside out, with like colors. Line dry out of direct sun to hold the color, and iron on medium heat while slightly damp for the crispest finish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="newsletter" id="newsletter" aria-labelledby="newsletter-heading">
+  <div class="newsletter-inner">
+    <p class="section-kicker">STAY IN THE LOOP / 04</p>
+    <h2 class="newsletter-title" id="newsletter-heading">
+      <span class="stroke-text-dark">JOIN THE</span><br>
+      <span class="fill-text-dark">MAILING LIST.</span>
+    </h2>
+    <p class="newsletter-copy">New drops, restocks, and early access — straight to your inbox. No spam, unsubscribe any time.</p>
+    <form class="newsletter-form" id="newsletter-form" novalidate>
+      <div class="newsletter-field">
+        <label for="newsletter-email" class="visually-hidden">Email address</label>
+        <input
+          type="email"
+          id="newsletter-email"
+          name="email"
+          class="newsletter-input"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+          aria-describedby="newsletter-message"
+        >
+      </div>
+      <button type="submit" class="btn btn-dark newsletter-submit">
+        Subscribe
+        <svg class="icon-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-arrow-left"></use></svg>
+      </button>
+    </form>
+    <p class="newsletter-message" id="newsletter-message" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">FASHION<span class="logo-dot">·</span>STORE</span>
+      <p class="stroke-text footer-tag">DRESS HOW YOU FEEL.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#new-arrival">New Arrival</a>
+        <a href="#collection">Collection</a>
+        <a href="#spotlight">Cotton Kameez</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#faq">Shipping</a>
+        <a href="#faq">Returns</a>
+      </div>
+      <div class="footer-col">
+        <h4>Store</h4>
+        <a href="#top">Lahore, PK</a>
+        <a href="mailto:hello@fashionstore.pk">hello@fashionstore.pk</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Fashion Store. All rights reserved.</span>
+    <span>Crafted in Pakistan.</span>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" role="dialog" aria-modal="true">
+  <div class="cart-header">
+    <h3>Your Cart <span class="cart-header-count" id="cart-header-count"></span></h3>
+    <button class="cart-close-btn" id="cart-close" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
+    </button>
+  </div>
+
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg>
+      <p>Your cart is empty.<br>Go find something you like.</p>
+      <button class="btn btn-outline-dark cart-empty-btn" id="cart-empty-shop-btn">Browse Collection</button>
+    </div>
+  </div>
+
+  <div class="cart-footer" id="cart-footer" hidden>
+    <button class="cart-clear-btn" id="clear-cart-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><use href="#icon-trash"></use></svg>
+      Clear Cart
+    </button>
+
+    <div class="cart-summary">
+      <div class="cart-summary-row">
+        <span>Items</span>
+        <span id="cart-item-count">0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">0 PKR</span>
+      </div>
+      <div class="cart-summary-row cart-summary-total">
+        <span>Estimated Total</span>
+        <span id="cart-total">0 PKR</span>
+      </div>
+    </div>
+
+    <button class="btn btn-dark btn-full cart-checkout-btn" id="checkout-btn">
+      Checkout
+      <svg class="icon-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-arrow-left"></use></svg>
+    </button>
+    <button class="cart-continue-btn" id="continue-shopping-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><use href="#icon-arrow-left"></use></svg>
+      Continue Shopping
+    </button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
